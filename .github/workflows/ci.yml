@@ -23,3 +23,24 @@ jobs:
     needs: checks
     if: ${{ needs.checks.outputs.unit-changed != 'false' }}
     uses: blinkbitcoin/shared-workflows/.github/workflows/test-unit.yml@9e9caffb35edd9899de1fb99bedbcf4540e867a2
+  e2e:
+    name: E2E
+    needs: [checks, unit]
+    if: >-
+      !cancelled() &&
+      needs.checks.result == 'success' &&
+      contains(fromJSON('["success", "skipped"]'), needs.unit.result) &&
+      needs.checks.outputs.e2e-changed != 'false'
+    uses: blinkbitcoin/shared-workflows/.github/workflows/test-e2e.yml@9e9caffb35edd9899de1fb99bedbcf4540e867a2
+    with:
+      # Detected anyway (no expo dependency, ios/ committed); saying it keeps
+      # the app on the bare path if an expo package is ever added.
+      native-stack: bare
+      # No dev-client launcher in a bare app: it is launched plainly and loads
+      # index.bundle from the `react-native start` Metro. iOS builds Debug, the
+      # bare stack's default.
+      dev-client: false
+      # The mock API the home screen's greeting comes from (scripts/mock-api.mjs).
+      mock-api-command: pnpm dev:api
+      ios: ${{ (github.event_name != 'pull_request' && vars.E2E_IOS == 'true') || contains(github.event.pull_request.labels.*.name, 'e2e:ios') }}
+      macos-runner: ${{ vars.WORKFLOWS_MACOS_RUNNER || 'xcode-27' }}
