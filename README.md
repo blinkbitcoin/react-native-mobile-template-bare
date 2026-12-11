@@ -9,7 +9,12 @@ This app exists so the shared workflows' bare React Native path runs for real
 on hosted runners: `ios/` and `android/` committed as source, no Expo and no
 dev client, Metro started with `react-native start`, and the iOS E2E app built
 as Debug, loading its bundle from Metro. Self smoke runs this app's Checks,
-Unit and E2E jobs beside the template's.
+Unit and E2E jobs beside the template's, and its release side too: Prepare
+(version, build number and the bare fingerprint) and an unsigned Build iOS,
+which archives the committed workspace as Release through the shared fastlane
+lanes and verifies the result. `fastlane/` is there for that build: its
+Fastfile is one import of `@blinkbitcoin/app-tooling`'s lanes, and its Appfile
+reads the identifiers the workflows pass.
 
 It is kept as small as that allows: a home screen, a details screen, a deep
 link (`rnmtbare://details`), and a greeting fetched from a mock API. Each has
