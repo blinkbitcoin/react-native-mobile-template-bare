@@ -20,7 +20,9 @@
     "test:coverage": "jest --coverage && check-coverage-empty",
     "test:scripts": "test-scripts",
     "prepare": "lefthook install",
-    "dev:api": "node scripts/mock-api.mjs"
+    "dev:api": "node scripts/mock-api.mjs",
+    "test:e2e:ios": "maestro test .maestro --platform ios -e APP_ID=com.example.rnmtbare",
+    "test:e2e:android": "maestro test .maestro --platform android -e APP_ID=com.example.rnmtbare"
   },
   "dependencies": {
     "react": "19.3.0",

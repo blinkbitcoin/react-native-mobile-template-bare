@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+tags: [smoke]
+---
+# The home screen fetches its greeting from the mock API the job started, at
+# the port the launch passed (iOS) or the base port reversed into the emulator
+# (Android). "Mock API unavailable" in its place means the app never reached it.
+- extendedWaitUntil:
+    visible:
+      text: 'Hello from the mock API'
+    timeout: 30000

@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+tags: [smoke]
+---
+# iOS delivers a link opened from outside the app late, or not at all, on a
+# loaded runner, and may first ask "Open in <app>?". Re-sending the link is what
+# recovers, so the open and the wait are retried together.
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: rnmtbare://details
+      - tapOn:
+          text: '^Open$'
+          optional: true
+      - extendedWaitUntil:
+          visible:
+            id: details-screen
+          timeout: 20000
+- tapOn:
+    id: back-home
+- assertVisible:
+    id: home-screen

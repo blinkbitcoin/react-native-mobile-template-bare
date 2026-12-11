@@ -1,0 +1,12 @@
+flows:
+  - flows/*.yaml
+includeTags:
+  - smoke
+# Every flow after 00-launch expects the app on the home screen, and Maestro
+# does not order a glob, so the order is pinned. A new flow is added here too.
+executionOrder:
+  flowsOrder:
+    - 00-launch
+    - details
+    - deep-link
+    - mock-api

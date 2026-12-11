@@ -34,3 +34,9 @@ pnpm test:scripts       # the mock API script's tests
 pnpm test:e2e:ios       # the Maestro flows, with Metro and the mock API up
 pnpm test:e2e:android
 ```
+
+The E2E scripts run Maestro against the app already running on a simulator or
+emulator, with Metro and the mock API up. CI launches it first, with Metro's
+address and the mock API's port as launch arguments (shared-workflows'
+`app-launch.sh`); the launch flow brings that instance forward, never a new
+one.

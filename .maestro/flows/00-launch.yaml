@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+tags: [smoke]
+---
+# The runner has already launched the app (shared-workflows' app-launch.sh),
+# with Metro's address and the mock API's port as launch arguments, so this
+# brings it forward rather than restarting it: a restart would drop the Metro
+# address, and a Debug build would then look for Metro on the wrong port.
+- launchApp:
+    stopApp: false
+# React Native's LogBox (Debug builds only), if a warning put it up.
+- tapOn:
+    text: 'Dismiss'
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: home-screen
+    timeout: 90000
+# A bare app's E2E runs a Debug build: this is what proves it.
+- assertVisible:
+    id: build-kind
+    text: 'Development build'

@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+tags: [smoke]
+---
+- tapOn:
+    id: open-details
+- assertVisible:
+    id: details-screen
+- tapOn:
+    id: back-home
+- assertVisible:
+    id: home-screen
