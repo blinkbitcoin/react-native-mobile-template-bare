@@ -77,3 +77,6 @@ yarn-error.log
 # The shared checks' checkouts (sync-tooling)
 /.workflows/
 /.claude/worktrees/
+
+# Local security scan output (make check-security)
+/.security

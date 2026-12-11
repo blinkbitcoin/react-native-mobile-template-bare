@@ -1,0 +1,12 @@
+---
+# Reasoned suppressions for mobsfscan (make check-security-mobile). Each entry
+# says why; an entry without a reason is not mergeable.
+- ignore-rules:
+    # StrandHogg 1.0 and 2.0 task hijacking on MainActivity (launchMode
+    # singleTask, exported). mobsfscan reads the target SDK from <uses-sdk> in
+    # the source manifest, which a Gradle project never has, so it assumes API
+    # 26. This app targets the SDK android/build.gradle names (37); Android
+    # fixed StrandHogg 1.0 for apps targeting API 28 and 2.0 in Android 10, so
+    # neither applies.
+    - android_task_hijacking1
+    - android_task_hijacking2

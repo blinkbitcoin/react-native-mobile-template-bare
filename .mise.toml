@@ -7,6 +7,12 @@ node = "26"
 pnpm = "12"
 java = "temurin-17"
 ruby = "3.3"
+# The security scanners ci-security.yml runs, which CI installs from here: a
+# missing one fails its job rather than skipping. semgrep at shared-workflows'
+# own pin, which it moves with.
+osv-scanner = "2.7.1"
+semgrep = "1.187.0"
+"pypi:mobsfscan" = "1.0.1"
 # app-tooling:start - the shared hooks' tools at the versions shared-workflows pins
 # (versions.json). sync-tooling rewrites these lines on every run.
 typos = "1.52.2"

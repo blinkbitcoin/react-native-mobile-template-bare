@@ -6,3 +6,11 @@ publicHoistPattern:
 allowBuilds:
   '@parcel/watcher': true
   lefthook: true
+
+# Supply-chain guards the shared policy scanner holds every app to. 1 day in
+# minutes: this repository is never the first to install a hijacked release.
+minimumReleaseAge: 1440
+# A dependency's install scripts run only when allowBuilds names it.
+strictDepBuilds: true
+# Refuse a package whose provenance is weaker than the version already locked.
+trustPolicy: no-downgrade
