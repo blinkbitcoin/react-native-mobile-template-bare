@@ -1,0 +1,9 @@
+# The secret scan's own rules, plus one exception: ios/Podfile.lock lists a
+# SHA-1 checksum per pod, which the generic API key rule reads as a key. It is
+# CocoaPods' output, committed as a bare app commits its native projects.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "CocoaPods checksums in Podfile.lock"
+paths = ['''^ios/Podfile\.lock$''']

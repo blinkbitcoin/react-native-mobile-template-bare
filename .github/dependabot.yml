@@ -1,0 +1,84 @@
+version: 2
+
+# Weekly, grouped per ecosystem, majors on their own. Cooldowns as
+# shared-workflows': a patch waits a day, a minor or major a week, so a release
+# has time to be yanked; security updates skip them.
+# zizmor's dependabot-cooldown audit wants 7 days on every update, so its
+# finding is ignored on each patch line alone, as shared-workflows does.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-patch-days: 1 # zizmor: ignore[dependabot-cooldown]
+      semver-minor-days: 7
+      semver-major-days: 7
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels: ['dependencies']
+    commit-message:
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps-dev)'
+    groups:
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    ignore:
+      # React Native and the packages released with it move together, by hand,
+      # as the CLI's upgrade helper describes; react follows react-native.
+      - dependency-name: react-native
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: '@react-native/*'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: react
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: react-test-renderer
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # A git dependency on shared-workflows at the commit the workflows pin,
+      # moved with those pins by `make fix-tooling-pin`, never on its own.
+      - dependency-name: '@blinkbitcoin/app-tooling'
+
+  # Third-party actions and the shared-workflows pins, moved together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-patch-days: 1 # zizmor: ignore[dependabot-cooldown]
+    labels: ['dependencies']
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-patch-days: 1 # zizmor: ignore[dependabot-cooldown]
+    labels: ['dependencies']
+    commit-message:
+      prefix: 'chore(deps-dev)'
+    groups:
+      gems:
+        patterns: ['*']
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-patch-days: 1 # zizmor: ignore[dependabot-cooldown]
+    labels: ['dependencies']
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      gradle:
+        patterns: ['*']

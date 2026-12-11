@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["index.js", "scripts/**/*.mjs"],
+  "project": ["*.{js,ts,tsx}", "src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+  "ignore": [".workflows/**", ".claude/worktrees/**"],
+  "ignoreDependencies": ["@babel/runtime", "@commitlint/cli"],
+  "ignoreBinaries": ["typos", "make"]
+}

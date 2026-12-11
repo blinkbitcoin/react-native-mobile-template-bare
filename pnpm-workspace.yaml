@@ -1,3 +1,8 @@
-# React Native's Gradle and CocoaPods scripts look for its packages directly
-# under node_modules, as npm lays them out, so pnpm installs flat here.
-nodeLinker: hoisted
+# React Native's Gradle build looks for its own packages (the Gradle plugin,
+# codegen) directly under node_modules, so those are hoisted there; the rest
+# keeps pnpm's layout, which `pnpm licenses` needs to read each package.
+publicHoistPattern:
+  - '@react-native/*'
+allowBuilds:
+  '@parcel/watcher': true
+  lefthook: true

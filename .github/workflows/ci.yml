@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  checks:
+    name: Checks
+    uses: blinkbitcoin/shared-workflows/.github/workflows/check.yml@9e9caffb35edd9899de1fb99bedbcf4540e867a2
+    with:
+      # The contract rows and the Expo health gate follow the stack; the gate
+      # passes with a notice on a bare app.
+      native-stack: bare
+  unit:
+    name: Unit
+    needs: checks
+    if: ${{ needs.checks.outputs.unit-changed != 'false' }}
+    uses: blinkbitcoin/shared-workflows/.github/workflows/test-unit.yml@9e9caffb35edd9899de1fb99bedbcf4540e867a2
