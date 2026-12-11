@@ -19,7 +19,8 @@
     "check:secrets": "bash node_modules/@blinkbitcoin/app-tooling/checks/secrets.sh",
     "test:coverage": "jest --coverage && check-coverage-empty",
     "test:scripts": "test-scripts",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "dev:api": "node scripts/mock-api.mjs"
   },
   "dependencies": {
     "react": "19.3.0",
