@@ -1,0 +1,36 @@
+# react-native-mobile-template-bare
+
+The bare React Native test app for
+[shared-workflows](https://github.com/blinkbitcoin/shared-workflows)' Self smoke.
+
+**Not a starting point.** New apps start from
+[react-native-mobile-template](https://github.com/blinkbitcoin/react-native-mobile-template).
+This app exists so the shared workflows' bare React Native path runs for real
+on hosted runners: `ios/` and `android/` committed as source, no Expo and no
+dev client, Metro started with `react-native start`, and the iOS E2E app built
+as Debug, loading its bundle from Metro. Self smoke runs this app's Checks,
+Unit and E2E jobs beside the template's.
+
+It is kept as small as that allows: a home screen, a details screen, a deep
+link (`rnmtbare://details`), and a greeting fetched from a mock API. Each has
+a Maestro flow under `.maestro/flows/`.
+
+## Run it
+
+```sh
+mise install
+pnpm install
+(cd ios && bundle install && bundle exec pod install)
+pnpm start          # Metro
+pnpm dev:api        # the mock API, on WORKFLOWS_MOCK_API_PORT or 8082
+pnpm ios            # or: pnpm android
+```
+
+## Test it
+
+```sh
+pnpm test:coverage      # the app's tests, 100% coverage
+pnpm test:scripts       # the mock API script's tests
+pnpm test:e2e:ios       # the Maestro flows, with Metro and the mock API up
+pnpm test:e2e:android
+```
