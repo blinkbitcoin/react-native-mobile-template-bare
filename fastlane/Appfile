@@ -1,0 +1,4 @@
+# Identifiers come from the environment: the workflows set them from their
+# inputs (com.example.rnmtbare, scheme RNMobileTemplateBare in Self smoke).
+app_identifier(ENV['IOS_BUNDLE_ID'])
+package_name(ENV['ANDROID_PACKAGE'])

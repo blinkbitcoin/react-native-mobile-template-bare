@@ -15,3 +15,7 @@ gem 'logger'
 gem 'benchmark'
 gem 'mutex_m'
 gem 'nkf'
+
+# The store lanes in fastlane/, shared from @blinkbitcoin/app-tooling. Exact:
+# 2.243.0 is inside the 7-day cooldown; Dependabot moves this line.
+gem 'fastlane', '2.242.0'

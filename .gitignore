@@ -49,6 +49,8 @@ yarn-error.log
 # https://docs.fastlane.tools/best-practices/source-control/
 
 **/fastlane/report.xml
+# fastlane writes a lane list here on every run.
+**/fastlane/README.md
 **/fastlane/Preview.html
 **/fastlane/screenshots
 **/fastlane/test_output

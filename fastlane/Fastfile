@@ -1,0 +1,5 @@
+# The store lanes (build, verify, upload, promote, release) are
+# @blinkbitcoin/app-tooling's, shared by every app of the family; this file is
+# the one import that brings them in. Self smoke runs `build` and `verify`
+# unsigned against this app, so the bare release path is built on a runner.
+import '../node_modules/@blinkbitcoin/app-tooling/fastlane/Fastfile'
