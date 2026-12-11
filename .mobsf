@@ -5,8 +5,11 @@
     # StrandHogg 1.0 and 2.0 task hijacking on MainActivity (launchMode
     # singleTask, exported). mobsfscan reads the target SDK from <uses-sdk> in
     # the source manifest, which a Gradle project never has, so it assumes API
-    # 26. This app targets the SDK android/build.gradle names (37); Android
-    # fixed StrandHogg 1.0 for apps targeting API 28 and 2.0 in Android 10, so
-    # neither applies.
+    # 26 and flags both. This app targets the SDK android/build.gradle names
+    # (37): StrandHogg 1.0 is answered by targeting API 28 or later, so it does
+    # not apply. StrandHogg 2.0 is fixed by an Android 10 security patch, not by
+    # the target SDK, so a device below Android 10 (minSdkVersion is 24) stays
+    # exposed. Accepted here because this app is a test target that never ships
+    # to a store; an app that ships would set taskAffinity="" on MainActivity.
     - android_task_hijacking1
     - android_task_hijacking2

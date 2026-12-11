@@ -40,17 +40,37 @@ describe('createServer', () => {
 });
 
 describe('portFrom', () => {
-  it('takes WORKFLOWS_MOCK_API_PORT', () =>
-    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: '9182' }), 9182));
-  it('defaults to 8082 without it', () => assert.equal(portFrom({}), 8082));
-  it('defaults to 8082 when it is empty', () =>
-    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: '' }), 8082));
+  // MOCK_API_PORT is what shared-workflows' mock-api-start.sh gives the command
+  // it starts; WORKFLOWS_MOCK_API_PORT is the same port under the runner's
+  // own name, for a developer starting it by hand.
+  it('takes MOCK_API_PORT first', () =>
+    assert.deepEqual(portFrom({ MOCK_API_PORT: '9183', WORKFLOWS_MOCK_API_PORT: '9182' }), {
+      variable: 'MOCK_API_PORT',
+      port: 9183,
+    }));
+  it('takes WORKFLOWS_MOCK_API_PORT without it', () =>
+    assert.deepEqual(portFrom({ MOCK_API_PORT: '', WORKFLOWS_MOCK_API_PORT: '9182' }), {
+      variable: 'WORKFLOWS_MOCK_API_PORT',
+      port: 9182,
+    }));
+  it('defaults to 8082 without either, or with both empty', () => {
+    assert.deepEqual(portFrom({}), { variable: null, port: 8082 });
+    assert.deepEqual(portFrom({ MOCK_API_PORT: '', WORKFLOWS_MOCK_API_PORT: '' }), {
+      variable: null,
+      port: 8082,
+    });
+  });
   it('takes 0, for a port the system picks', () =>
-    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: '0' }), 0));
-  it('refuses a value that is not a number', () =>
-    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: 'abc' }), null));
-  it('refuses a number past the last port', () =>
-    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: '70000' }), null));
+    assert.equal(portFrom({ WORKFLOWS_MOCK_API_PORT: '0' }).port, 0));
+  it('refuses anything but the digits of a port', () => {
+    for (const value of ['abc', '70000', '0x50', ' 80 ', '1e3', '80.5', '-1']) {
+      assert.deepEqual(
+        portFrom({ MOCK_API_PORT: value }),
+        { variable: 'MOCK_API_PORT', port: null },
+        value,
+      );
+    }
+  });
 });
 
 describe('main', () => {
@@ -75,16 +95,19 @@ describe('main', () => {
     assert.match(io.err, new RegExp(`^mock API: could not listen on port ${port}: .*EADDRINUSE`));
   });
 
-  it('exits 2 without listening when the port is not a port', async () => {
+  it('exits 2 without listening when the port is not a port, naming the variable', async () => {
     const io = recorder({ WORKFLOWS_MOCK_API_PORT: 'abc' });
     assert.equal(await main([], io), 2);
     assert.equal(io.err, 'mock API: WORKFLOWS_MOCK_API_PORT is not a port: abc\n');
     assert.equal(io.server, null);
+    const started = recorder({ MOCK_API_PORT: '0x50' });
+    assert.equal(await main([], started), 2);
+    assert.equal(started.err, 'mock API: MOCK_API_PORT is not a port: 0x50\n');
   });
 
   it('runs as a program, with the exit code main returns', () => {
     const run = spawnSync(process.execPath, [script], {
-      env: { ...process.env, WORKFLOWS_MOCK_API_PORT: 'abc' },
+      env: { ...process.env, MOCK_API_PORT: '', WORKFLOWS_MOCK_API_PORT: 'abc' },
       encoding: 'utf8',
     });
     assert.equal(run.status, 2);

@@ -39,7 +39,10 @@ export default function App() {
       const next = screenFor(url);
       if (next) setScreen(next);
     };
-    Linking.getInitialURL().then((url) => open(url ?? null));
+    // Android rejects when the launching intent cannot be read: start on home.
+    Linking.getInitialURL()
+      .then((url) => open(url ?? null))
+      .catch(() => open(null));
     const subscription = Linking.addEventListener('url', ({ url }) => open(url));
     return () => subscription.remove();
   }, []);

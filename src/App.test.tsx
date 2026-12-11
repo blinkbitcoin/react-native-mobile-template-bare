@@ -42,6 +42,18 @@ describe('App', () => {
     expect(await screen.findByText('Hello from the mock API')).toBeOnTheScreen();
   });
 
+  // Linking.getInitialURL rejects on Android when the launching intent cannot
+  // be read: the app stays on home and a later link still opens. Left
+  // unhandled, Jest fails the test on the rejection itself.
+  it('stays on home when the initial URL cannot be read, and still follows a later link', async () => {
+    jest.spyOn(Linking, 'getInitialURL').mockRejectedValue(new Error('no intent'));
+    await render(<App />);
+    expect(await screen.findByTestId('home-screen')).toBeOnTheScreen();
+    await act(async () => {});
+    await act(async () => urlListener?.({ url: 'rnmtbare://details' }));
+    expect(screen.getByTestId('details-screen')).toBeOnTheScreen();
+  });
+
   it('says so when the mock API is unavailable', async () => {
     jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
     await render(<App />);

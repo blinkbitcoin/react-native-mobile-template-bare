@@ -2,10 +2,11 @@
 //
 //   node scripts/mock-api.mjs        (pnpm dev:api)
 //
-// It listens on WORKFLOWS_MOCK_API_PORT, which shared-workflows' E2E jobs set
-// (and move on a self-hosted Mac running several jobs at once), or 8082, the
-// port the app falls back to. Exits 1 when that port is taken and 2 when the
-// variable is not a port; otherwise it serves until it is stopped.
+// It listens on MOCK_API_PORT, which shared-workflows' mock-api-start.sh gives
+// the command it starts, else WORKFLOWS_MOCK_API_PORT, the same port under the
+// runner's own name (moved on a self-hosted Mac running several jobs at once),
+// else 8082, the port the app falls back to. Exits 1 when that port is taken
+// and 2 when the variable is not a port; otherwise it serves until stopped.
 import http from 'node:http';
 
 const DEFAULT_PORT = 8082;
@@ -23,12 +24,21 @@ export function createServer() {
   });
 }
 
-/** The port from `env`, 8082 when unset or empty, or null when it is not a port. */
+const PORT_VARIABLES = ['MOCK_API_PORT', 'WORKFLOWS_MOCK_API_PORT'];
+
+/**
+ * The port, as `{ variable, port }`: from the first of PORT_VARIABLES that is
+ * set and not empty, port null when its value is not the digits of a port;
+ * 8082 (variable null) when neither is.
+ */
 export function portFrom(env) {
-  const value = env.WORKFLOWS_MOCK_API_PORT;
-  if (!value) return DEFAULT_PORT;
-  const port = Number(value);
-  return Number.isInteger(port) && port >= 0 && port <= 65535 ? port : null;
+  const variable = PORT_VARIABLES.find((name) => env[name]);
+  if (variable === undefined) return { variable: null, port: DEFAULT_PORT };
+  const value = env[variable];
+  return {
+    variable,
+    port: /^\d{1,5}$/.test(value) && Number(value) <= 65535 ? Number(value) : null,
+  };
 }
 
 /**
@@ -39,11 +49,9 @@ export function main(
   _argv,
   io = { env: process.env, stdout: process.stdout, stderr: process.stderr },
 ) {
-  const port = portFrom(io.env);
+  const { variable, port } = portFrom(io.env);
   if (port === null) {
-    io.stderr.write(
-      `mock API: WORKFLOWS_MOCK_API_PORT is not a port: ${io.env.WORKFLOWS_MOCK_API_PORT}\n`,
-    );
+    io.stderr.write(`mock API: ${variable} is not a port: ${io.env[variable]}\n`);
     return Promise.resolve(2);
   }
   return new Promise((resolve) => {

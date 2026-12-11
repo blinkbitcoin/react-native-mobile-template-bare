@@ -22,7 +22,7 @@ mise install
 pnpm install
 (cd ios && bundle install && bundle exec pod install)
 pnpm start          # Metro
-pnpm dev:api        # the mock API, on WORKFLOWS_MOCK_API_PORT or 8082
+pnpm dev:api        # the mock API, on MOCK_API_PORT, WORKFLOWS_MOCK_API_PORT or 8082
 pnpm ios            # or: pnpm android
 ```
 
