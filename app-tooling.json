@@ -1,0 +1,8 @@
+{
+  "testSiblings": {
+    "sources": {
+      "scripts/**/*.mjs": [".test.mjs"],
+      "src/**/*.{ts,tsx}": [".test.ts", ".test.tsx"]
+    }
+  }
+}

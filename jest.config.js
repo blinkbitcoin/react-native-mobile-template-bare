@@ -14,4 +14,13 @@ module.exports = {
   testPathIgnorePatterns: ['/node_modules/', ...notThisApp],
   modulePathIgnorePatterns: notThisApp,
   coveragePathIgnorePatterns: ['/node_modules/', ...notThisApp],
+  setupFiles: ['<rootDir>/jest.setup.js'],
+  // Each test starts with no calls recorded on any mock, the shared ones included.
+  clearMocks: true,
+  // Tests are silent: console.error or console.warn during a test fails it.
+  setupFilesAfterEnv: ['@blinkbitcoin/app-tooling/expo/jest/setup-console'],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}'],
+  // json-summary feeds check-coverage-empty, which fails a file with no statements.
+  coverageReporters: ['text', 'json-summary', 'lcov'],
+  coverageThreshold: { global: { lines: 100, branches: 100, functions: 100, statements: 100 } },
 };
