@@ -11,4 +11,4 @@ jobs:
     # itself changed (`opened`/`synchronize` are already covered by ci.yml's
     # check.yml `commits` toggle, which lints the same PR title).
     if: github.event.changes.title != null
-    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-title.yml@9e9caffb35edd9899de1fb99bedbcf4540e867a2
+    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-title.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
