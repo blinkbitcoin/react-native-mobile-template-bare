@@ -13,7 +13,7 @@ concurrency:
 jobs:
   checks:
     name: Checks
-    uses: blinkbitcoin/shared-workflows/.github/workflows/check.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/check.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
     with:
       # The contract rows and the Expo health gate follow the stack; the gate
       # passes with a notice on a bare app.
@@ -22,7 +22,7 @@ jobs:
     name: Unit
     needs: checks
     if: ${{ needs.checks.outputs.unit-changed != 'false' }}
-    uses: blinkbitcoin/shared-workflows/.github/workflows/test-unit.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/test-unit.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
   e2e:
     name: E2E
     needs: [checks, unit]
@@ -31,7 +31,7 @@ jobs:
       needs.checks.result == 'success' &&
       contains(fromJSON('["success", "skipped"]'), needs.unit.result) &&
       needs.checks.outputs.e2e-changed != 'false'
-    uses: blinkbitcoin/shared-workflows/.github/workflows/test-e2e.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/test-e2e.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
     with:
       # Detected anyway (no expo dependency, ios/ committed); saying it keeps
       # the app on the bare path if an expo package is ever added.

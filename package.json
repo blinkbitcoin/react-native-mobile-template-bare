@@ -32,7 +32,7 @@
     "@babel/core": "^7.25.2",
     "@babel/runtime": "^7.25.0",
     "@biomejs/biome": "2.6.9",
-    "@blinkbitcoin/app-tooling": "github:blinkbitcoin/shared-workflows#9c4698d877ba0383914438f7f136cd4a133b0001&path:/packages/app-tooling",
+    "@blinkbitcoin/app-tooling": "github:blinkbitcoin/shared-workflows#cc3dd966e77ccad08947ca124fbef49193ae5cd0&path:/packages/app-tooling",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@react-native-community/cli": "20.2.0",
