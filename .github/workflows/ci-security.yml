@@ -29,4 +29,4 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: blinkbitcoin/shared-workflows/.github/workflows/check-security.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/check-security.yml@6fb5c27359945a5542c4e7eba8863594041bddca # v0.35.0

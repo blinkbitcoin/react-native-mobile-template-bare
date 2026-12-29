@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export type Greeting =
-  | { status: 'loading' }
-  | { status: 'ok'; message: string }
-  | { status: 'error' };
+  { status: 'loading' } | { status: 'ok'; message: string } | { status: 'error' };
 
 async function fetchGreeting(url: string): Promise<string> {
   const response = await fetch(`${url}/greeting`);
